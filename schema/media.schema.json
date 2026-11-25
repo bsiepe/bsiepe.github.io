@@ -9,10 +9,11 @@
     "additionalProperties": false,
     "properties": {
       "outlet": { "$ref": "common.schema.json#/$defs/text" },
-      "kind": { "type": "string", "enum": ["press-release", "article", "interview", "blog"] },
+      "kind": { "type": "string", "enum": ["press-release", "article", "interview", "podcast", "blog"] },
       "title": { "$ref": "common.schema.json#/$defs/text" },
       "date": { "$ref": "common.schema.json#/$defs/date" },
       "url": { "$ref": "common.schema.json#/$defs/url" },
+      "language": { "description": "BCP 47 tag when not English, e.g. de.", "type": "string", "pattern": "^[a-z]{2}$" },
       "about": {
         "description": "ids of the publications or projects covered.",
         "type": "array", "items": { "$ref": "common.schema.json#/$defs/id" }, "uniqueItems": true

@@ -473,7 +473,7 @@
 #let media-section(cfg, settings) = {
   section-title("Media Coverage")
   // Grouped by the publication covered (`about`): its title, then the outlets.
-  // Items about no publication stand alone. Undated groups go last.
+  // Items about no publication stand alone, with their title below. Undated groups go last.
   let pubs = load("publications")
   let groups = ()
   for m in visible(load("media")) {
@@ -482,14 +482,22 @@
     if i == none { groups.push((key: key, items: (m,))) } else { groups.at(i).items.push(m) }
   }
   let dates(g) = g.items.map(m => get(m, "date")).filter(d => d != none).map(str).sorted()
-  let outlet(m) = link(m.url, m.outlet) + if m.kind != "article" { " (" + m.kind.replace("-", " ") + ")" }
+  let languages = (de: "German", nl: "Dutch")
+  let outlet(m) = {
+    let lang = get(m, "language")
+    let tags = (
+      if m.kind != "article" { m.kind.replace("-", " ") },
+      if lang != none { "in " + languages.at(lang, default: lang) },
+    ).filter(t => t != none)
+    link(m.url, m.outlet) + if tags.len() > 0 { " (" + tags.join(", ") + ")" }
+  }
   let entries = groups.sorted(key: g => dates(g).at(-1, default: "0000")).rev().map(g => {
     let p = pubs.find(p => p.id == g.key)
     let ds = dates(g)
     (
       start-date: if ds.len() > 0 { year-of(ds.first()) },
       title: if p != none { p.title } else { outlet(g.items.first()) },
-      outlets: if p != none { g.items.map(outlet).join(", ") },
+      outlets: if p != none { g.items.map(outlet).join(", ") } else { get(g.items.first(), "title") },
     )
   })
   timeline(entries, ("title",), secondary: ("outlets",), plain: true, settings)

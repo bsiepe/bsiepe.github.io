@@ -1,6 +1,8 @@
 # News. Schema: schema/news.schema.json
 # Migrated 2026-10-31 from the News timeline on index.qmd. Newest first.
 
+- date: "2026-11"
+  text: "I talked about measuring how we feel, time series modeling, and open-source software on *Vernetzt Denken, Vernetzt Behandeln*, the podcast of the DYNAMIC Center ([episode 7](https://www.podcast.de/episode/710562526/wie-misst-man-eigentlich-wie-es-uns-geht-mit-dr-bjoern-siepe), in German)."
 - date: "2026-07"
   text: "I was awarded a 3-year (~300k €) Individual Research Grant by the German Research Foundation."
 - date: "2026-07"
