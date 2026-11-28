@@ -3,6 +3,20 @@
 
 # ---------------------------------------------------------------- 2026
 
+- id: uzh-colloquium
+  title: "Towards open and cumulative experience sampling research"
+  areas: [ timeseries, esm, open-science ]
+  tags: [open-science, metascience]
+  events:
+    - date: "2026-11-30"
+      venue: "Guest Colloquium of the Department of Psychology, University of Zurich"
+      city: Zurich
+      country: CH
+      online: false
+      type: invited
+      roles: [speaker]
+      file: "talks/2026-11-30-uzh-kolloquium/UZH-Kolloquium-Siepe-2026.pdf"
+
 - id: dynamic-ecr-retreat
   title: "Stability of Psychological Network Models"
   areas: [ timeseries, networks]
