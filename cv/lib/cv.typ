@@ -566,7 +566,8 @@
     personal: (
       name: me,
       titles: (profile.position,),
-      location: (institution: profile.affiliation.institution, unit: get(profile.affiliation, "unit")),
+      // Institution only: the unit name is either shortened or too long for the header.
+      location: (institution: profile.affiliation.institution),
       contact: (email: email, phone: get(profile, "phone"), website: profile.website),
       profiles: (
         (url: "https://orcid.org/" + profile.orcid),
