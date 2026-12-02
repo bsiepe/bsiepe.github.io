@@ -9,17 +9,15 @@ name:
   prefix: "Dr."
 position: "Postdoctoral Researcher"
 affiliation:
-  institution: "Marburg University"
-  unit: "Psychological Methods Lab"
-  url: "https://www.uni-marburg.de/de/fb04/team-heck/team/bjoern-siepe"
-  city: Marburg
+  institution: "Goethe University Frankfurt"
+  unit: "Department of Psychological Methods"
+  city: "Frankfurt am Main"
   country: DE
 email:
-  work: "bjoern.siepe@uni-marburg.de"
+  work: "b.siepe@psych.uni-frankfurt.de"
   personal: "bjoernsiepe@gmail.com"
   cv: personal
   website: work
-phone: "+49 6421 28-23616"
 website: "https://bsiepe.github.io"
 orcid: "0000-0002-9558-4648"
 github: bsiepe
@@ -36,11 +34,11 @@ research_interests:
   - "Multivariate time series methods for intensive longitudinal data"
   - "Applied experience sampling research"
 bio: |
-  I am a postdoctoral researcher at [Marburg University, Germany](https://www.uni-marburg.de/de/fb04/team-heck/team/bjoern-siepe), where I recently finished my PhD in Psychological Methods. My [research](/publications/) addresses two main questions: how much we can learn about psychological processes in daily life from intensive longitudinal data, and how we know which statistical methods work well.
+  I am a postdoctoral researcher at Goethe University Frankfurt, Germany, where I am the principal investigator of a DFG project on empirical benchmarking of time series models in psychology. Before that, I did my PhD in Psychological Methods at Marburg University. My [research](/publications/) addresses two main questions: how much we can learn about psychological processes in daily life from intensive longitudinal data, and how we know which statistical methods work well.
 
   For the first question, I develop and evaluate multilevel time series and dynamic network models, with a particular emphasis on quantifying and communicating uncertainty in model outputs. To help researchers applying these methods, I have (co-)developed multiple [software](/software/) packages for R and Python.
 
-  The second question belongs to the metascience of methodological research. I study how simulation studies and benchmarks are planned, preregistered, and reported. One result of this work was [ADEMP-PreReg](https://github.com/bsiepe/ADEMP-PreReg), a protocol for reporting and preregistering simulation studies. I'm currently (co-)chairing two working groups on quality standards for simulation studies, and I'm always open to chat about novel ideas to improve methodological research. The two questions meet in my current DFG project, in which I build an empirical benchmark for time series models in psychology.
+  The second question belongs to the metascience of methodological research. I study how simulation studies and benchmarks are planned, preregistered, and reported. One result of this work was [ADEMP-PreReg](https://github.com/bsiepe/ADEMP-PreReg), a protocol for reporting and preregistering simulation studies. I'm currently (co-)chairing two working groups on quality standards for simulation studies, and I'm always open to chat about novel ideas to improve methodological research. The two questions meet in my DFG project.
 
   I have always enjoyed teaching statistics and programming to students and researchers. Over the years, I have given multiple workshops on reproducible research and time series modelling, for which you can find the materials on my [workshop page](/workshops/).
 

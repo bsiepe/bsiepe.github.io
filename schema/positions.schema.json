@@ -14,6 +14,7 @@
       "unit": { "$ref": "common.schema.json#/$defs/text" },
       "kind": { "type": "string", "enum": ["research", "consulting", "freelance", "student-assistant"] },
       "pi": { "$ref": "common.schema.json#/$defs/person" },
+      "head": { "description": "Head of the research group, where I am not employed under a PI.", "$ref": "common.schema.json#/$defs/person" },
       "project": { "description": "Project name and funding, e.g. Horizon 2020-funded Eat2BeNice project.", "$ref": "common.schema.json#/$defs/text" },
       "start": { "$ref": "common.schema.json#/$defs/date" },
       "end": { "$ref": "common.schema.json#/$defs/end_date" },

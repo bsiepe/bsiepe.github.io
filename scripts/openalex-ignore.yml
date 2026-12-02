@@ -25,3 +25,11 @@
     already tracked under its journal DOI.
 - doi: "10.5281/zenodo.22914228"
   reason: Zenodo copy of siepe-ema-passive-sensors, already tracked under its journal DOI.
+- doi: "10.5281/zenodo.23070786"
+  reason: >-
+    PublicationBiasBenchmark data release, part of bartos-living-synthetic-benchmarks.
+    Not tracked as a separate publication.
+- doi: "10.5281/zenodo.22913651"
+  reason: >-
+    Zenodo copy of the preprint of siepe-understanding-ema-data, already tracked
+    under its journal DOI (AMPPS).

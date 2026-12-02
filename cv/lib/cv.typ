@@ -75,7 +75,7 @@
   }).join(" ")
 }
 #let short-name(p) = { let g = initials(get(p, "given")); if g == "" { p.family } else { p.family + ", " + g } }
-#let full-name(p) = { let g = get(p, "given"); if g == none { p.family } else { g + " " + p.family } }
+#let full-name(p) = (get(p, "prefix"), get(p, "given"), p.family).filter(x => x != none).join(" ")
 #let editor-name(p) = { let g = initials(get(p, "given")); if g == "" { p.family } else { g + " " + p.family } }
 #let and-join(xs) = if xs.len() <= 1 { xs.join() } else if xs.len() == 2 { xs.at(0) + " & " + xs.at(1) } else { xs.slice(0, -1).join(", ") + ", & " + xs.last() }
 #let nonempty(xs) = xs.filter(x => x != none and x != "")
@@ -217,7 +217,11 @@
     start-date: period(p.start, p.end, month-year),
     title: p.title,
     place: nonempty((p.institution, get(p, "unit"))).join(", "),
-    info: nonempty((get(p, "project"), if get(p, "pi") != none { "PI: " + full-name(p.pi) })).join(", "),
+    info: nonempty((
+      get(p, "project"),
+      if get(p, "pi") != none { "PI: " + full-name(p.pi) },
+      if get(p, "head") != none { "Head of research group: " + full-name(p.head) },
+    )).join(", "),
     description: if cfg.descriptions { get(p, "description") },
   ))
   timeline(entries, ("title", "place"), secondary: ("info",), tertiary: ("description",), settings)

@@ -26,8 +26,8 @@ fnm exec --using=24 npm.cmd --prefix site run dev
 ```
 
 **After changing `data/`:** check the data, rebuild the CV (PDFs in `build\cv\`, the
-full one is `full.pdf`) and the exports. Then stop and restart the preview to see the
-new CV on the site.
+full one is `full.pdf`) and the exports. Then stop the preview (`Ctrl+C`) and start it again: it does
+not reliably pick up changes to `data/` or a new CV on its own.
 
 ```powershell
 fnm exec --using=24 npm.cmd run validate

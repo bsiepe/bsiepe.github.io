@@ -70,6 +70,7 @@
       "additionalProperties": false,
       "properties": {
         "family": { "type": "string", "minLength": 1 },
+        "prefix": { "description": "Academic title, e.g. Prof. Only where it should be printed.", "type": "string", "minLength": 1 },
         "given": {
           "description": "Given names as far as known, full or initials. Never expanded from initials by guessing.",
           "type": "string",

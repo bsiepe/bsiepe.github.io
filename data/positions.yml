@@ -1,13 +1,22 @@
 # Positions. Schema: schema/positions.schema.json
 # Migrated 2026-10-31 from the LaTeX CV ("Work Experience").
 
+- title: "Postdoctoral Researcher"
+  institution: "Goethe University Frankfurt"
+  unit: "Department of Psychological Methods (with a focus on Methods in Psychotherapy Research)"
+  kind: research
+  project: "Principal Investigator of the DFG project “Empirical Benchmarking of Time Series Models in Psychology”"
+  head: { family: Goretzko, given: David}
+  start: "2026-12"
+  end: present
+
 - title: "Scientific Assistant"
   institution: "Marburg University"
   unit: "Psychological Methods Lab"
   kind: research
   pi: { family: Heck, given: Daniel }
   start: "2022-10"
-  end: present
+  end: "2026-11"
 
 - title: "Statistical Consultant"
   institution: "LOEWE Center DYNAMIC"
@@ -21,7 +30,7 @@
   unit: "Center for Translational Clinical Psychology"
   kind: consulting
   start: "2024-02"
-  end: present
+  end: "2026-11"
   description: "Consulting on conceptualization, study planning, statistical analyses, and statistical programming."
 
 - title: "Statistical Consultant"
