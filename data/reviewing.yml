@@ -63,6 +63,12 @@
 - venue: "PCI Psychology"
   kind: preprint-review
   dates: ["2026-07"]
+- venue: "Methodology"
+  kind: journal
+  dates: ["2026-12"]
+- venue: "Handbook of Intensive Longitudinal Data"
+  kind: book
+  dates: ["2026-05", "2026-12"]
 - venue: "Bi-Annual Meeting of the German Psychological Society (DGPS)"
   kind: conference
   dates: ["2024"]
