@@ -76,6 +76,7 @@
   closing: [Kind regards,],
   signature: none,      // e.g. image("signature.png", width: 5em)
   attachments: (),      // listed at the end, e.g. ("CV", "Key publications")
+  attachments-label: [Attachments], // e.g. [Anlagen] for a German letter
   font: sys.inputs.at("font", default: "libertinus"),
   fontsize: 11pt,
   profile: none,        // defaults to data/profile.yml
@@ -97,7 +98,7 @@
     with-prefix(profile)
   })
   if attachments.len() > 0 {
-    block(above: 2em, text(size: 0.85em)[Attachments: #attachments.join(", ")])
+    block(above: 2em, text(size: 0.85em)[#attachments-label: #attachments.join(", ")])
   }
 }
 
