@@ -6,7 +6,7 @@
   level: master
   kind: seminar
   description: "Statistical programming seminar"
-  years: ["2025"]
+  years: ["2025", "2026"]
 
 - title: "Critical reading of research papers"
   institution: "Marburg University"
