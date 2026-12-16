@@ -11,7 +11,7 @@
     "properties": {
       "venue": { "description": "Full name, e.g. Multivariate Behavioral Research.", "$ref": "common.schema.json#/$defs/text" },
       "abbreviation": { "type": "string" },
-      "kind": { "type": "string", "enum": ["journal", "conference", "preprint-review"] },
+      "kind": { "type": "string", "enum": ["journal", "conference", "preprint-review", "book"] },
       "dates": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/date" } },
       "hidden": { "$ref": "common.schema.json#/$defs/hidden" },
       "note": { "$ref": "common.schema.json#/$defs/note" }
