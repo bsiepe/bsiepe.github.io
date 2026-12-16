@@ -284,7 +284,7 @@
   let ps = visible(load("publications"))
   if cfg.selected-only { ps = ps.filter(p => get(p, "selected", default: false)) }
   if ps.len() == 0 { text(fill: red)[No publications are marked `selected: true` in data/publications.yml.]; return }
-  for (title, kind) in (("Peer-reviewed articles", "article"), ("Book chapters", "chapter"), ("Reports", "report"), ("Preprints", "preprint")) {
+  for (title, kind) in (("Peer-reviewed articles", "article"), ("Commentaries and correspondence", "commentary"), ("Book chapters", "chapter"), ("Reports", "report"), ("Preprints", "preprint")) {
     let items = ps.filter(p => p.type == kind).sorted(key: p => p.year).rev()
     if items.len() == 0 { continue }
     subheading(title)

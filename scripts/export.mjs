@@ -24,7 +24,7 @@ const fullName = (p) => (p.given ? `${p.given} ${p.family}` : p.family);
 
 // --- BibTeX -----------------------------------------------------------------
 
-const BIB_TYPES = { article: "article", preprint: "misc", chapter: "incollection", report: "techreport", thesis: "phdthesis" };
+const BIB_TYPES = { article: "article", commentary: "article", preprint: "misc", chapter: "incollection", report: "techreport", thesis: "phdthesis" };
 const bibEscape = (s) => String(s).replace(/([&%$#_])/g, "\\$1");
 // Escaped when built (author, editor via bibNames; title) or verbatim in biblatex (doi, url).
 const RAW_FIELDS = new Set(["author", "editor", "title", "doi", "url"]);
@@ -36,7 +36,8 @@ function bibEntry(p) {
     ["author", bibNames(p.authors)],
     ["title", bibEscape(p.title)],
   ];
-  if (p.type === "article") f.push(["journal", p.venue]);
+  const journal = p.type === "article" || p.type === "commentary";
+  if (journal) f.push(["journal", p.venue]);
   if (p.type === "preprint") f.push(["howpublished", p.venue]);
   if (p.type === "report") f.push(["institution", p.venue], ["number", p.report_number]);
   if (p.type === "chapter") {
@@ -45,7 +46,7 @@ function bibEntry(p) {
   f.push(
     ["year", p.year],
     ["volume", p.volume],
-    ["number", p.type === "article" ? p.issue : undefined],
+    ["number", journal ? p.issue : undefined],
     ["pages", p.pages ? p.pages.replace("-", "--") : p.article_number],
     ["doi", p.doi ?? p.preprint_doi],
     ["url", p.doi || p.preprint_doi ? undefined : p.url],
@@ -64,7 +65,7 @@ fs.writeFileSync(path.join(outDir, "publications.bib"), bibHeader + "\n" + pubs.
 
 // --- CSL-JSON ---------------------------------------------------------------
 
-const CSL_TYPES = { article: "article-journal", preprint: "article", chapter: "chapter", report: "report", thesis: "thesis" };
+const CSL_TYPES = { article: "article-journal", commentary: "article-journal", preprint: "article", chapter: "chapter", report: "report", thesis: "thesis" };
 const cslNames = (ps) => ps.map((p) => (p.given ? { family: p.family, given: p.given } : { literal: p.family }));
 
 function cslEntry(p) {
@@ -74,12 +75,12 @@ function cslEntry(p) {
     title: p.title,
     author: cslNames(p.authors),
     issued: { "date-parts": [[p.year]] },
-    "container-title": p.type === "chapter" ? p.book_title : p.type === "article" ? p.venue : undefined,
+    "container-title": p.type === "chapter" ? p.book_title : p.type === "article" || p.type === "commentary" ? p.venue : undefined,
     publisher: p.type === "chapter" ? p.publisher : p.type === "preprint" || p.type === "report" ? p.venue : undefined,
     "collection-title": p.series,
     editor: p.editors ? cslNames(p.editors) : undefined,
     volume: p.volume,
-    issue: p.type === "article" ? p.issue : undefined,
+    issue: p.type === "article" || p.type === "commentary" ? p.issue : undefined,
     page: p.pages,
     number: p.report_number ?? p.article_number,
     DOI: p.doi ?? p.preprint_doi,

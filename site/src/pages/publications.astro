@@ -11,6 +11,7 @@ import { url } from '../utils/paths';
 const pubs = publications().sort((a, b) => b.year - a.year);
 const groups = [
 	{ title: 'Peer-reviewed articles', items: pubs.filter((p) => p.type === 'article') },
+	{ title: 'Commentaries and correspondence', items: pubs.filter((p) => p.type === 'commentary') },
 	{ title: 'Preprints', items: pubs.filter((p) => p.type === 'preprint') },
 	{ title: 'Book chapters', items: pubs.filter((p) => p.type === 'chapter') },
 	{ title: 'Reports', items: pubs.filter((p) => p.type === 'report') },

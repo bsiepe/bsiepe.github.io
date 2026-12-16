@@ -137,7 +137,8 @@ without year; packages released for R and Python are two software entries.
   Bluesky, LinkedIn, Twitter, short research profile for the CV, and contact data
   for the Impressum. My institution changes soon; contact data must live only here.
 - `publications.yml`, one entry per paper (not per version):
-  `id` (stable slug), `type` (article, preprint, chapter, report, ...),
+  `id` (stable slug), `type` (article, commentary, preprint, chapter, report, ...; commentary
+  is for correspondence and comments that were not peer-reviewed),
   `title`, `authors` as structured `{family, given}` with my entry marked,
   `shared_first` and `shared_second` (author positions), `venue`, `volume`, `issue`,
   `pages`, `year`, `status` (preprint, published, advance-online, in-press),

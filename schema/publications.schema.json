@@ -10,7 +10,7 @@
     "additionalProperties": false,
     "properties": {
       "id": { "$ref": "common.schema.json#/$defs/id" },
-      "type": { "type": "string", "enum": ["article", "preprint", "chapter", "report", "thesis"] },
+      "type": { "type": "string", "enum": ["article", "commentary", "preprint", "chapter", "report", "thesis"], "description": "commentary: correspondence, comments, and other journal pieces without peer review." },
       "title": { "$ref": "common.schema.json#/$defs/text" },
       "authors": {
         "description": "Complete author list in order. Truncation is a template decision.",
