@@ -253,6 +253,12 @@ without year; packages released for R and Python are two software entries.
   - Media coverage (full variant) grouped by the publication it covers.
 - Later: further spacing and detail tweaks collected while using the CV;
   possibly a sans font (Latin Modern Sans, as in the LaTeX CV).
+- Application documents (added 2026-12-16): `cv/lib/letter.typ` reuses the CV's
+  header, font, link colour, and headings (`letter`, `attachment`, `pubcite`,
+  `key-publications`, `funding-table`), reading `data/` like the CV. Placeholder
+  examples in `cv/examples/` (not built by CI). Letters themselves live in a
+  separate private repo that includes this one as a submodule and compiles with
+  `--input data=/<submodule>/data/`. Never commit application content here.
 
 ## Website
 

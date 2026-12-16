@@ -12,7 +12,10 @@
 
 #let cobalt = rgb("#0047AB")
 
-#let load(name) = yaml("/data/" + name + ".yml")
+// `--input data=/<dir>/` reads data/ from elsewhere under --root (e.g. a repo that
+// includes this one as a submodule).
+#let data-dir = sys.inputs.at("data", default: "/data/")
+#let load(name) = yaml(data-dir + name + ".yml")
 #let get(d, key, default: none) = d.at(key, default: default)
 #let visible(xs) = xs.filter(x => not get(x, "hidden", default: false))
 
@@ -534,6 +537,38 @@
 
 #let fonts = (libertinus: "Libertinus Serif", plex-serif: "IBM Plex Serif", plex-sans: "IBM Plex Sans")
 
+// academicv settings. Shared with letter.typ, so letters keep the CV's look.
+// Vertical rhythm. Lines inside an entry sit at the paragraph leading (5pt);
+// entries are 12pt apart (block spacing), subheadings 16pt, sections 24pt.
+// academicv puts v(-1em + spacing-element) between an entry's lines, so with
+// 8pt paragraph spacing, spacing-element 7pt yields exactly the 5pt leading.
+#let cv-settings(font, fontsize: 10pt) = (
+  font-heading: fonts.at(font), font-body: fonts.at(font),
+  fontsize: fontsize, spacing-section: 12pt, spacing-entry: 0pt, spacing-element: 7pt, spacing-line: 5pt,
+  color-hyperlink: cobalt,
+)
+
+#let my-name(profile) = (profile.name.given, get(profile.name, "middle"), profile.name.family).filter(x => x != none).join(" ")
+
+// academicv's header expects its own `personal` structure; map ours onto it.
+#let header-data(profile) = {
+  let email = profile.email.at(get(profile.email, "cv", default: "work"))
+  (
+    personal: (
+      name: my-name(profile),
+      titles: (profile.position,),
+      // Institution only: the unit name is either shortened or too long for the header.
+      location: (institution: profile.affiliation.institution),
+      contact: (email: email, phone: get(profile, "phone"), website: profile.website),
+      profiles: (
+        (url: "https://orcid.org/" + profile.orcid),
+        (url: "https://github.com/" + profile.github),
+      ) + get(profile, "extra_links", default: ()).map(l => (url: l.url)),
+    ),
+    sections: ((key: "personal", layout: "header", "show": true, "include": ("titles", "location", "contact")),),
+  )
+}
+
 #let cv(
   sections: academic-sections,
   title: "Curriculum Vitae",
@@ -548,34 +583,9 @@
   let profile = load("profile")
   let cfg = (selected-only: selected-only, contributions: contributions, max-authors: max-authors,
     school: school, community-from: community-from, descriptions: descriptions)
-  // Vertical rhythm. Lines inside an entry sit at the paragraph leading (5pt);
-  // entries are 12pt apart (block spacing), subheadings 16pt, sections 24pt.
-  // academicv puts v(-1em + spacing-element) between an entry's lines, so with
-  // 8pt paragraph spacing, spacing-element 7pt yields exactly the 5pt leading.
-  let settings = (
-    font-heading: fonts.at(font), font-body: fonts.at(font),
-    fontsize: 10pt, spacing-section: 12pt, spacing-entry: 0pt, spacing-element: 7pt, spacing-line: 5pt,
-    color-hyperlink: cobalt,
-  )
-  let me = (profile.name.given, get(profile.name, "middle"), profile.name.family).filter(x => x != none).join(" ")
+  let settings = cv-settings(font)
+  let me = my-name(profile)
   let built = sys.inputs.at("date", default: datetime.today().display())
-
-  // academicv's header expects its own `personal` structure; map ours onto it.
-  let email = profile.email.at(get(profile.email, "cv", default: "work"))
-  let header-data = (
-    personal: (
-      name: me,
-      titles: (profile.position,),
-      // Institution only: the unit name is either shortened or too long for the header.
-      location: (institution: profile.affiliation.institution),
-      contact: (email: email, phone: get(profile, "phone"), website: profile.website),
-      profiles: (
-        (url: "https://orcid.org/" + profile.orcid),
-        (url: "https://github.com/" + profile.github),
-      ) + get(profile, "extra_links", default: ()).map(l => (url: l.url)),
-    ),
-    sections: ((key: "personal", layout: "header", "show": true, "include": ("titles", "location", "contact")),),
-  )
 
   set document(title: title + ", " + me, author: me)
   set page(
@@ -592,7 +602,7 @@
   set par(justify: false, spacing: 8pt)
   set block(spacing: 12pt)
 
-  layout-header(header-data, settings)
+  layout-header(header-data(profile), settings)
   for s in sections {
     assert(s in renderers, message: "unknown CV section: " + s)
     renderers.at(s)(cfg, settings)
