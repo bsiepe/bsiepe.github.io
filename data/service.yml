@@ -40,14 +40,7 @@
   organization: "Tenure Track Commission, Department of Psychology, Marburg University"
   kind: committee
   start: "2025"
-  end: present
-
-- role: "Member"
-  organization: "Professorship Appointment Committee for a Clinical Professorship, Department of Psychology, Marburg University"
-  kind: committee
-  start: "2025"
-  end: present
-  hidden: true
+  end: "2026"
 
 - role: "Head"
   organization: "Special Interest Group for Quality Standards for Simulation Studies of the Quantitative Methods Subgroup of the German Psychological Association"
@@ -66,7 +59,7 @@
   organization: "Doctoral Committee, Department of Psychology, Marburg University"
   kind: committee
   start: "2023"
-  end: present
+  end: "2026"
 
 - role: "Board Member"
   organization: "Open Science Initiative, Marburg University"
