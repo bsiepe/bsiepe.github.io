@@ -13,10 +13,17 @@ affiliation:
   unit: "Department of Psychological Methods"
   city: "Frankfurt am Main"
   country: DE
+  postal_address:
+    - "Goethe Universität Frankfurt"
+    - "Institut für Psychologie"
+    - "PEG, Raum 5.G 060"
+    - "Theodor-W.-Adorno-Platz 6"
+    - "60323 Frankfurt a.M."
 email:
   work: "b.siepe@psych.uni-frankfurt.de"
   personal: "bjoernsiepe@gmail.com"
   cv: personal
+  letter: personal
   website: work
 website: "https://bsiepe.github.io"
 orcid: "0000-0002-9558-4648"
