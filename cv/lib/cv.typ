@@ -280,7 +280,7 @@
 }
 
 #let publications-section(cfg, settings) = {
-  section-title(if cfg.selected-only { "Selected Publications" } else { "Publications" })
+  section-title(if cfg.publications-heading != auto { cfg.publications-heading } else if cfg.selected-only { "Selected Publications" } else { "Publications" })
   let ps = visible(load("publications"))
   if cfg.selected-only { ps = ps.filter(p => get(p, "selected", default: false)) }
   if ps.len() == 0 { text(fill: red)[No publications are marked `selected: true` in data/publications.yml.]; return }
@@ -576,13 +576,15 @@
   selected-only: false,   // publications: only entries with selected: true
   contributions: false,   // publications: print the one-line contribution statement
   max-authors: 20,        // publications: truncate longer author lists (APA 7 style)
+  publications-heading: auto,  // publications: section heading; auto = "(Selected) Publications"
   school: false,          // education: include school
   community-from: 2019,   // community service: drop entries that ended before this year
   descriptions: true,     // positions: print descriptions
 ) = {
   let profile = load("profile")
   let cfg = (selected-only: selected-only, contributions: contributions, max-authors: max-authors,
-    school: school, community-from: community-from, descriptions: descriptions)
+    publications-heading: publications-heading, school: school, community-from: community-from,
+    descriptions: descriptions)
   let settings = cv-settings(font)
   let me = my-name(profile)
   let built = sys.inputs.at("date", default: datetime.today().display())
